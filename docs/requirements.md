@@ -38,13 +38,13 @@ Manage the catalog, build the list, and clear the list after a trip.
   - Unchecked items → remain (carried to next trip).
 - **"Clear all"** — empties the shopping list entirely (checked or not). One-offs vanish; common items stay in the catalog.
 
-Ending a trip = using one of those two buttons. No separate "done shopping" action.
+A trip normally ends with "Finish shopping" on the shopping screen; these buttons remain available here.
 
 ### Shopping screen
 - Shows the current shopping list.
 - Each item has a checkbox. Tap to check / uncheck.
 - Checked items stay visible.
-- No clearing here — that's an edit-screen action.
+- **"Finish shopping"** button below the list: after a confirmation, does the same as "Clear checked" and returns to the edit screen. Unchecked items stay on the list. Disabled when nothing is checked.
 
 ### Mode switch
 Explicit navigation between the two screens. Checked/unchecked state is preserved when moving between them, so switching back mid-trip doesn't lose progress.
@@ -56,10 +56,8 @@ Explicit navigation between the two screens. Checked/unchecked state is preserve
 ## Item order
 
 ### Shopping screen
-- Items split into two groups: **unchecked first, checked after.**
-- Base order is order added to the list.
-- Checking an item moves it to become the **first** checked item (just after the last unchecked).
-- Unchecking an item moves it to become the **last** unchecked item (just above the first checked).
+- Order added to the list.
+- Checking or unchecking an item **never moves it**, so rows don't shift under the finger.
 
 ### Edit screen
 - Common-items view: order added to the catalog.

@@ -240,3 +240,22 @@ li:last-child { border-bottom: none; }
 }
 
 .clear-actions button#clear-all { color: var(--danger); }
+
+#finish-shopping {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  font-size: 17px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  min-height: var(--tap);
+  cursor: pointer;
+}
+
+#finish-shopping:disabled {
+  background: var(--surface);
+  color: var(--muted);
+  cursor: default;
+}

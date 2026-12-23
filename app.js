@@ -286,14 +286,15 @@ function renderOneoffEditPanel(item) {
 function renderShop() {
   const ul = document.getElementById('shop-list');
   ul.innerHTML = '';
-  const unchecked = state.list.filter(i => !i.checked).sort((a, b) => a.stateChangedAt - b.stateChangedAt);
-  const checked = state.list.filter(i => i.checked).sort((a, b) => b.stateChangedAt - a.stateChangedAt);
-  const all = [...unchecked, ...checked];
-  if (all.length === 0) {
+  const finish = document.getElementById('finish-shopping');
+  finish.hidden = state.list.length === 0;
+  finish.disabled = !state.list.some(i => i.checked);
+  if (state.list.length === 0) {
     ul.appendChild(el('li', { class: 'empty' }, 'List is empty. Switch to Edit to add items.'));
     return;
   }
-  for (const item of all) ul.appendChild(renderShopRow(item));
+  // Keep the order items were added so rows never move while being tapped.
+  for (const item of state.list) ul.appendChild(renderShopRow(item));
 }
 
 function renderShopRow(item) {
@@ -311,6 +312,19 @@ function renderShopRow(item) {
   return li;
 }
 
+function finishShopping() {
+  const checked = state.list.filter(i => i.checked).length;
+  if (checked === 0) return;
+  const left = state.list.length - checked;
+  const items = n => n + (n === 1 ? ' item' : ' items');
+  const message = 'Finish shopping?\n\n' + items(checked) + ' checked off will be cleared.'
+    + (left ? '\n' + items(left) + ' not checked will stay on the list.' : '');
+  if (!confirm(message)) return;
+  clearChecked();
+  setTab('edit');
+  window.scrollTo(0, 0);
+}
+
 // Wire up
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -326,6 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
     input.focus();
     render();
   });
+  document.getElementById('finish-shopping').addEventListener('click', finishShopping);
   document.getElementById('clear-checked').addEventListener('click', () => {
     clearChecked(); render();
   });
